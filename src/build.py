@@ -15,7 +15,7 @@ CFG = json.loads((ROOT / "src" / "config.json").read_text(encoding="utf-8"))
 NUM = CFG["whatsapp_number"]
 WA_DISPLAY = "0" + NUM[3:5] + "-" + NUM[5:8] + "-" + NUM[8:] if NUM.startswith("972") else NUM
 SITE = CFG["site_url"]
-VER = "250"  # bump to bust caches of css/js
+VER = "251"  # bump to bust caches of css/js
 
 e = html.escape
 
@@ -148,7 +148,7 @@ def footer(t):
         <span class="foot-shine" aria-hidden="true"></span>
         <span class="foot-hor" aria-hidden="true"></span>
       </div>
-      <p class="foot-tag">{e(t['footer_tag'])}</p>
+      <p class="foot-tag">{e(t['footer_tag'])}</p>{'<p class="foot-local"><a href="/yarkon">אימון אגרוף בפארק הירקון</a></p>' if lang == 'he' else ''}
     </div>
     <nav class="foot-col" aria-label="{e(t['foot_nav_h'])}"><ul class="foot-nav">{nav}<li><a href="{href}" hreflang="{'en' if lang=='he' else 'he'}" lang="{'en' if lang=='he' else 'he'}">{e(name)}</a></li></ul></nav>
   </div>
@@ -241,6 +241,8 @@ def alternates(path, alt_path, lang, other):
     """hreflang links. Home pages list all three languages; legal pages exist in he/en only."""
     if path in ("/", "/en/", "/ru/"):
         pairs = [("he", "/"), ("en", "/en/"), ("ru", "/ru/"), ("x-default", "/")]
+    elif alt_path is None:  # Hebrew-only landing pages
+        pairs = [(lang, path)]
     else:
         pairs = [(lang, path), (other, alt_path), ("x-default", path if lang == "he" else alt_path)]
     return "\n  ".join(f'<link rel="alternate" hreflang="{c}" href="{SITE}{u}">' for c, u in pairs)
@@ -582,6 +584,62 @@ def not_found():
 """ + footer(t) + floating(t) + "</body>\n</html>\n"
 
 
+
+# ---------------------------------------------------------------- local landing page (Hebrew only)
+YARKON_FAQ = ["איפה מתאמנים?", "מה להביא?", "צריך ניסיון קודם?", "המאמן גבר. זה בסדר?", "כמה זה עולה?"]
+
+
+def yarkon_page():
+    t = HE
+    path = "/yarkon"
+    title = "אימון אגרוף לנשים בפארק הירקון | אימון אישי אחד על אחת | BoxingRise"
+    desc = "אימון אגרוף אישי לנשים בפארק הירקון בתל אביב: אחד על אחת, 60 דקות, כפפות וכריות עליי. אימון ניסיון ב־49 ₪ במקום 250 ₪."
+    faq = [(q, a) for q, a in t["faq"] if q in YARKON_FAQ]
+    reviews = "".join(f'<figure class="yk-rev"><blockquote>{e(q)}</blockquote><figcaption>{e(n)}</figcaption></figure>' for n, q in t["reviews"])
+    faq_html = "".join(f'<details class="yk-q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
+    sch = {"@context": "https://schema.org", "@type": "Service", "name": "אימון אגרוף אישי לנשים בפארק הירקון",
+           "serviceType": "Private boxing coaching for women", "url": SITE + path, "inLanguage": "he",
+           "provider": {"@id": SITE + "/#business"},
+           "areaServed": {"@type": "Park", "name": "פארק הירקון", "alternateName": "Yarkon Park",
+                          "address": {"@type": "PostalAddress", "addressLocality": "Tel Aviv-Yafo", "addressCountry": "IL"}},
+           "offers": {"@type": "Offer", "name": "אימון ניסיון", "price": str(CFG["trial_price"]), "priceCurrency": "ILS"}}
+    fq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "he", "url": SITE + path,
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    ld = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>" for d in (sch, fq))
+    return head(t, title, desc, path, None, CFG["noindex"]) + ld + "</head>\n<body class=\"legal yk\">\n" + header(t, False, "/en/") + f"""
+<main id="main" class="legal-main yk-main">
+  <div class="wrap narrow">
+    <p class="crumb"><a href="/">{e(t['back_home'])}</a></p>
+    <p class="yk-tag">פארק הירקון · תל אביב</p>
+    <h1 class="legal-h1 yk-h1">אימון אגרוף אישי לנשים בפארק הירקון</h1>
+    <p class="yk-lead">אגרוף אחד על אחת, באוויר הפתוח, בפארק הירקון. {e(t['what_lead'])}</p>
+    <p class="yk-cta">{btn(t, t['cta_trial'], 'btn btn-gold btn-lg')}</p>
+    <div class="yk-pics">{img("galv-01", t["gal_alts"][0], "yk-img", "(max-width: 760px) 50vw, 340px")}{img("galv-02", t["gal_alts"][1], "yk-img", "(max-width: 760px) 50vw, 340px")}</div>
+    <div class="legal-body">
+      <h2>למה בפארק?</h2>
+      <ul>
+        <li>אוויר פתוח ודשא, במקום חדר כושר סגור.</li>
+        <li>מקום ציבורי ופתוח. אפשר להגיע עם חברה, ואת קובעת את הקצב.</li>
+        <li>רק את והמאמן, בלי קהל ובלי השוואות.</li>
+        <li>כפפות וכריות עליי. את מביאה רק בגדי ספורט, נעליים נוחות ובקבוק מים.</li>
+      </ul>
+      <h2>איך נראה אימון</h2>
+      <p>60 דקות של כושר, טכניקת אגרוף קלאסי ועבודה על כריות. לומדים איך לעמוד, לזוז ולהכות, ומשלבים תרגילי כוח לפי הרמה שלך. לא צריך ניסיון קודם, ואין ספארינג חובה.</p>
+      <h2>מי המאמן</h2>
+      <p>אבי אניחוביץ: 30 שנה באומנויות לחימה ובספורט קרבי, חגורה שחורה בג׳ו־ג׳יטסו יפני, יותר מעשור של מואי תאי ובשנים האחרונות אגרוף קלאסי. <a href="/#about">עוד עליי</a></p>
+      <h2>כמה זה עולה</h2>
+      <p>אימון ניסיון: 49 ₪ במקום 250 ₪. תשלום בביט, בפייבוקס או במזומן. לא נוח לך להגיע לירקון? אפשר גם בפארק ליד הבית שלך באזור המרכז.</p>
+      <h2>מה אומרות המתאמנות</h2>
+      <div class="yk-revs">{reviews}</div>
+      <h2>שאלות נפוצות</h2>
+      <div class="yk-faq">{faq_html}</div>
+    </div>
+    <p class="yk-cta yk-cta-end">{btn(t, t['cta_trial'], 'btn btn-gold btn-lg')}</p>
+  </div>
+</main>
+""" + footer(t) + floating(t) + "</body>\n</html>\n"
+
+
 # ---------------------------------------------------------------- images
 IMG_SIZES = {}
 
@@ -650,10 +708,11 @@ def main():
     for slug in PAGES:
         write(f"{slug}.html", legal_page(HE, slug))
         write(f"en/{slug}.html", legal_page(EN, slug))
+    write("yarkon.html", yarkon_page())
     write("404.html", not_found())
     write("config.js", "/* Single source: src/config.json. Edit there and run python3 src/build.py */\n"
           f"window.BR_CONFIG = {json.dumps({'whatsapp': NUM, 'message': CFG['whatsapp_message'], 'question': CFG['whatsapp_question'], 'analytics': {k: v for k, v in CFG.get('analytics', {}).items() if not k.startswith('_')}}, ensure_ascii=False)};\n")
-    urls = ["/", "/en/", "/ru/"]  # only the pages that bring clients; legal pages are noindex
+    urls = ["/", "/en/", "/ru/", "/yarkon"]  # only the pages that bring clients; legal pages are noindex
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
          "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     write("sitemap.xml", sm)

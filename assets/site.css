@@ -1992,3 +1992,22 @@ main .h2.ps-ttl::after, main .h2.ps-ttl.rs-in::after { transition-delay: 1.3s, 1
 /* coach section: the glow behind the closing line must not widen the page (phones could slide sideways) */
 .as-close::before { inset: -30% 0; }
 .about { overflow-x: clip; }
+
+/* local landing page: /yarkon */
+.yk-tag { margin-top: 22px; color: var(--gold-hi); font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+.yk-h1 { margin-top: 6px; }
+.yk-lead { margin-top: 16px; color: var(--text); font-size: 19px; max-width: 38em; }
+.yk-cta { margin-top: 24px; }
+.yk-cta-end { margin-top: 40px; }
+.yk-pics { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.yk-pics img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; display: block; }
+.yk-revs { display: grid; gap: 14px; }
+.yk-rev { margin: 0; padding: 18px 20px; border: 1px solid rgba(212, 173, 87, .25); border-radius: 14px; background: rgba(255,255,255,.03); }
+.yk-rev blockquote { margin: 0; color: var(--text); }
+.yk-rev figcaption { margin-top: 8px; color: var(--gold-hi); font-weight: 700; font-size: 15px; }
+.yk-faq { display: grid; gap: 10px; }
+.yk-q { border-bottom: 1px solid rgba(255,255,255,.1); padding: 10px 0; }
+.yk-q summary { cursor: pointer; color: var(--white); font-weight: 700; }
+.yk-q p { margin-top: 8px; }
+.foot-local { margin-top: 10px; font-size: 15px; }
+.foot-local a { color: var(--ash); }
