@@ -527,3 +527,11 @@ EN["about_story"] = [
     "But what keeps me there isn't the technique. Boxing gives me the best feeling in the world: a clear head, a strong body, and confidence that stays long after the gloves come off.",
     "That's the feeling I want to give you.",
 ]
+
+# first-session section and calmer hero (preview 'her'; new lines drafted by Claude)
+HE["calm"] = ["בלי התחייבות", "תשובה באותו יום", "כפפות וכריות עליי", "מקום ציבורי ופתוח", "אפשר להגיע עם חברה", "את קובעת את הקצב"]
+EN["calm"] = ["No commitment", "Same-day reply", "Gloves and pads on me", "A public, open place", "You can bring a friend", "You set the pace"]
+HE["msg_ready"] = "ההודעה כבר כתובה, רק לוחצים שלח."
+EN["msg_ready"] = "The message is already written. Just press send."
+HE["voice"] = HE["voice"][:1] + [("להיפגש לבד עם מאמן בפארק?", "במקום ציבורי ופתוח. אפשר להגיע עם חברה, ואת קובעת את הקצב. אם משהו לא מרגיש לך נכון, עוצרים.")] + HE["voice"][1:]
+EN["voice"] = EN["voice"][:1] + [("Meeting a coach alone in a park?", "It's a public, open place. You can bring a friend, and you set the pace. If anything doesn't feel right, we stop.")] + EN["voice"][1:]

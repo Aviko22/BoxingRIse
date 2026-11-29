@@ -15,7 +15,7 @@ CFG = json.loads((ROOT / "src" / "config.json").read_text(encoding="utf-8"))
 NUM = CFG["whatsapp_number"]
 WA_DISPLAY = "0" + NUM[3:5] + "-" + NUM[5:8] + "-" + NUM[8:] if NUM.startswith("972") else NUM
 SITE = CFG["site_url"]
-VER = "251"  # bump to bust caches of css/js
+VER = "255"  # bump to bust caches of css/js
 
 e = html.escape
 
@@ -369,6 +369,18 @@ def voice(t):
             f'</div><ul class="vc-list">{rows}</ul></div></section>')
 
 
+
+def first_session(t):
+    """Right after the hero: the first session in three steps, plus what takes the fear away."""
+    steps = "".join(f'<li class="step reveal"><span class="step-n" dir="ltr">{RING}<small>{e(t["step_word"])}</small>{i}</span><h3>{e(h)}</h3><p>{e(p)}</p></li>' for i, (h, p) in enumerate(t["trial_steps"], 1))
+    chips = "".join(f'<li>{e(x)}</li>' for x in t["calm"])
+    return (f'<section class="sec trial fs" id="trial" aria-labelledby="fs-h"><div class="wrap">{tag(t, "trial")}'
+            f'<h2 class="h2" id="fs-h">{hgold(t, "trial_h")}</h2><ol class="steps">{steps}</ol>'
+            f'<ul class="fs-calm">{chips}</ul>'
+            f'<div class="trial-foot"><p class="trial-why">{e(t["trial_why"])}</p>{btn(t, t["cta_trial"], "btn btn-gold btn-lg magnetic")}<p class="fs-ready">{e(t["msg_ready"])}</p></div>'
+            f'</div></section>')
+
+
 def defend(t):
     items = "".join(f'<li class="df reveal"><span class="df-n" dir="ltr">0{i}</span><div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for i, (h, d) in enumerate(t["def"], 1))
     return (f'<section class="sec defend" id="defend" aria-labelledby="df-h"><div class="wrap df-wrap">'
@@ -465,6 +477,7 @@ def home(t):
       <p class="h1">{h1}</p>
       <h1 class="hero-sub" id="hero-h">{e(nodot(t['hero_sub'])).replace('. ', '<br>', 1)}</h1>
       <div class="hero-cta"><a class="btn btn-gold btn-lg magnetic js-wa" href="{wa_href(t['lang'])}" target="_blank" rel="noopener"><span>{e(t['cta_trial'])}</span><span class="sr-only"> {e(t['new_tab'])}</span></a></div>
+      <p class="hero-note">{e(t["final_note"])}</p>
     </div>
   </section>
   <div class="intro" aria-hidden="true">
@@ -474,6 +487,9 @@ def home(t):
     <div class="ir-flash"></div>
     <div class="intro-in"><img class="intro-logo" src="/brand/logo.webp" alt="" width="1202" height="468"><p class="intro-cap">{e(t['intro_cap'])}</p><span class="ir-load"><i></i></span></div>
   </div>
+
+  {first_session(t)}
+  {voice(t)}
 
   <section class="sec what" id="what" aria-labelledby="what-h">
     <div class="wrap what-grid">
@@ -489,11 +505,6 @@ def home(t):
     </div>
   </section>
 
-
-  {defend(t)}
-  {reviews}
-  {gallery(t)}
-
   <section class="sec about alt ab3" id="about" aria-labelledby="about-h">
     {GRASS}
     <div class="wrap about-grid">
@@ -506,7 +517,9 @@ def home(t):
     </div>
   </section>
 
-  {voice(t)}
+  {reviews}
+  {gallery(t)}
+  {defend(t)}
   {offer8(t)}
 
 

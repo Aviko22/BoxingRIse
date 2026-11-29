@@ -2011,3 +2011,10 @@ main .h2.ps-ttl::after, main .h2.ps-ttl.rs-in::after { transition-delay: 1.3s, 1
 .yk-q p { margin-top: 8px; }
 .foot-local { margin-top: 10px; font-size: 15px; }
 .foot-local a { color: var(--ash); }
+
+/* first session (preview 'her'): three steps + what takes the fear away */
+.fs .h2 { margin-bottom: 28px; }
+.fs-calm { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.fs-calm li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(212, 173, 87, .35); background: rgba(212, 173, 87, .07); color: var(--text); font-size: 15px; }
+.fs-calm li::before { content: ""; width: 14px; height: 14px; flex: none; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #f1d58e 0 35%, transparent 40%), rgba(212, 173, 87, .25); }
+.fs-ready { margin: -6px 0 0; color: var(--ash); font-size: 15px; }
