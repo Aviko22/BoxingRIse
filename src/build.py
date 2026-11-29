@@ -15,7 +15,7 @@ CFG = json.loads((ROOT / "src" / "config.json").read_text(encoding="utf-8"))
 NUM = CFG["whatsapp_number"]
 WA_DISPLAY = "0" + NUM[3:5] + "-" + NUM[5:8] + "-" + NUM[8:] if NUM.startswith("972") else NUM
 SITE = CFG["site_url"]
-VER = "251"  # bump to bust caches of css/js
+VER = "253"  # bump to bust caches of css/js
 
 e = html.escape
 
@@ -449,6 +449,44 @@ def home(t):
     faq_items = re.findall(r'<details class="qa">.*?</details>', faq, flags=re.S)
     faq_top, faq_rest = "".join(faq_items[:t["faq_top"]]), "".join(faq_items[t["faq_top"]:])
     trial_line = f'<p class="trial-line"><span>{"אימון ניסיון" if lang=="he" else "Trial session"}</span> <b dir="ltr">49 ₪</b> <span>{e(" ".join(t["instead_of"].split()[:-2]))}</span> <s>{e(" ".join(t["instead_of"].split()[-2:]))}</s></p>'
+    what_html = f"""  <section class="sec what" id="what" aria-labelledby="what-h">
+    <div class="wrap what-grid">
+      <div class="what-side">
+        <div class="h2-wrap">{tag(t, 'what')}<h2 class="h2" id="what-h">{hgold(t, 'what_h')}</h2></div>
+        <div class="what-desc">{('<p class="what-kick">' + '<br>'.join(e(nodot(x)) for x in t['what_kick']) + '</p>') if t['what_kick'] else ''}<p class="lead">{e(t['what_lead'])}</p></div>
+        <dl class="facts reveal">{facts}</dl>
+      </div>
+      <div class="what-main">
+      <h3 class="h3 rounds-h">{e(t['rounds_h'])}</h3>
+      <ol class="rounds rd6" tabindex="0" aria-label="{e(t['rounds_h'])}">{rounds}</ol>
+      </div>
+    </div>
+  </section>"""
+    about_html = f"""  <section class="sec about alt ab3" id="about" aria-labelledby="about-h">
+    {GRASS}
+    <div class="wrap about-grid">
+      <figure class="about-photo">{img('avi-coach', t['about_alt'], 'about-img', '(max-width: 760px) 100vw, 40vw')}</figure>
+      <div class="about-text">
+        {tag(t, 'about')}<h2 class="h2" id="about-h">{hgold(t, 'about_h')}</h2>
+        <p class="about-years"><span class="num" data-count="{t['about_years']}" dir="ltr">{t['about_years']}</span><span>{e(t['about_years_label'])}</span></p>
+        {about_story(t) if t.get("about_story") else about_qa(t) if t.get("about_qa") else about + f'<ul class="about-facts">{creds}</ul>'}
+      </div>
+    </div>
+  </section>"""
+    S = t["story"]
+    def mark(html, n):
+        lab = S["rounds"][n - 1]
+        m = f'<p class="story-mark" data-round="{n}"><span>{e(S["round_word"])} <b dir="ltr">{n}</b></span> · {e(lab)}</p>'
+        return re.sub(r'(<div class="wrap[^"]*">)', lambda mm: mm.group(1) + m, html, count=1)
+    def bridge(i):
+        return f'<div class="story-bridge" aria-hidden="false"><i class="sb-line" aria-hidden="true"></i><p>{e(S["bridges"][i])}</p></div>'
+    story = "\n".join([
+        mark(voice(t), 1), bridge(0),
+        mark(what_html, 2), bridge(1),
+        mark(about_html, 3), bridge(2),
+        mark(offer8(t), 4), bridge(3),
+        mark(defend(t), 5), reviews, gallery(t), bridge(4),
+    ])
 
     return head(t, t["title"], t["description"], path, alt, CFG["noindex"]) + schema(t, path) + "\n</head>\n<body class=\"home\">\n" + header(t, True) + f"""
 <main id="main">
@@ -475,39 +513,7 @@ def home(t):
     <div class="intro-in"><img class="intro-logo" src="/brand/logo.webp" alt="" width="1202" height="468"><p class="intro-cap">{e(t['intro_cap'])}</p><span class="ir-load"><i></i></span></div>
   </div>
 
-  <section class="sec what" id="what" aria-labelledby="what-h">
-    <div class="wrap what-grid">
-      <div class="what-side">
-        <div class="h2-wrap">{tag(t, 'what')}<h2 class="h2" id="what-h">{hgold(t, 'what_h')}</h2></div>
-        <div class="what-desc">{('<p class="what-kick">' + '<br>'.join(e(nodot(x)) for x in t['what_kick']) + '</p>') if t['what_kick'] else ''}<p class="lead">{e(t['what_lead'])}</p></div>
-        <dl class="facts reveal">{facts}</dl>
-      </div>
-      <div class="what-main">
-      <h3 class="h3 rounds-h">{e(t['rounds_h'])}</h3>
-      <ol class="rounds rd6" tabindex="0" aria-label="{e(t['rounds_h'])}">{rounds}</ol>
-      </div>
-    </div>
-  </section>
-
-
-  {defend(t)}
-  {reviews}
-  {gallery(t)}
-
-  <section class="sec about alt ab3" id="about" aria-labelledby="about-h">
-    {GRASS}
-    <div class="wrap about-grid">
-      <figure class="about-photo">{img('avi-coach', t['about_alt'], 'about-img', '(max-width: 760px) 100vw, 40vw')}</figure>
-      <div class="about-text">
-        {tag(t, 'about')}<h2 class="h2" id="about-h">{hgold(t, 'about_h')}</h2>
-        <p class="about-years"><span class="num" data-count="{t['about_years']}" dir="ltr">{t['about_years']}</span><span>{e(t['about_years_label'])}</span></p>
-        {about_story(t) if t.get("about_story") else about_qa(t) if t.get("about_qa") else about + f'<ul class="about-facts">{creds}</ul>'}
-      </div>
-    </div>
-  </section>
-
-  {voice(t)}
-  {offer8(t)}
+  {story}
 
 
   <section class="sec faq alt" id="faq" aria-labelledby="faq-h">
@@ -521,6 +527,7 @@ def home(t):
   <section class="final rr" id="final" aria-labelledby="final-h">
     <i class="rr-sun" aria-hidden="true"></i><i class="rr-ring" aria-hidden="true"></i>
     <div class="wrap final-inner">
+      <p class="story-mark" data-round="6"><span>{e(t["story"]["round_word"])} <b dir="ltr">6</b></span> · {e(t["story"]["rounds"][5])}</p>
       {tag(t, 'final')}
       <h2 class="rr-h" id="final-h" aria-label="{e(' '.join(t['rr']))}">{''.join(f'<span class="rr-w{" rr-gold" if k == len(t["rr"]) - 1 else ""}" aria-hidden="true">{rr_letters(w)}</span> ' for k, w in enumerate(t['rr']))}</h2>
       <a class="btn btn-gold btn-lg magnetic js-wa rr-btn" href="{wa_href(t['lang'])}" target="_blank" rel="noopener"><span>{e(t['cta_trial'])}</span><span class="sr-only"> {e(t['new_tab'])}</span></a>

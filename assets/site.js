@@ -684,3 +684,41 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
+
+/* story mode: bridges draw in; a rail (desktop) and a toast (phone) show the current round */
+(function () {
+  var marks = [].slice.call(document.querySelectorAll('.story-mark'));
+  if (!marks.length) return;
+  [].forEach.call(document.querySelectorAll('.story-bridge'), function (b) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { b.classList.add('sb-in'); io.disconnect(); } }, { rootMargin: '0px 0px -20% 0px' });
+    io.observe(b);
+  });
+  var secs = marks.map(function (m) { return m.closest('section'); });
+  var rail = document.createElement('div'); rail.className = 'story-rail'; rail.setAttribute('aria-hidden', 'true');
+  secs.forEach(function () { rail.appendChild(document.createElement('i')); });
+  var toast = document.createElement('div'); toast.className = 'story-toast'; toast.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(rail); document.body.appendChild(toast);
+  var cur = -1, tt = null;
+  function set(i) {
+    if (i === cur) return;
+    var first = cur === -1; cur = i;
+    [].forEach.call(rail.children, function (n, k) { n.className = k < i ? 'done' : k === i ? 'cur' : ''; });
+    rail.classList.toggle('on', i >= 0);
+    if (i >= 0 && !first || i >= 0) {
+      toast.textContent = marks[i].textContent.replace(/\s+/g, ' ').trim();
+      toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 1800);
+    }
+  }
+  var tick = false;
+  function upd() {
+    tick = false;
+    var mid = window.innerHeight * .45, idx = -1;
+    secs.forEach(function (s, k) { if (s && s.getBoundingClientRect().top < mid) idx = k; });
+    var hero = document.querySelector('.hero');
+    if (hero && hero.getBoundingClientRect().bottom > mid) idx = -1;
+    if (idx === -1) { rail.classList.remove('on'); cur = -1; return; }
+    set(idx);
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();

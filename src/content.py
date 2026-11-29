@@ -527,3 +527,35 @@ EN["about_story"] = [
     "But what keeps me there isn't the technique. Boxing gives me the best feeling in the world: a clear head, a strong body, and confidence that stays long after the gloves come off.",
     "That's the feeling I want to give you.",
 ]
+
+# story mode: the page told as six rounds (copy drafted by Claude, awaiting Avi's approval)
+HE["story"] = {
+    "round_word": "סיבוב",
+    "rounds": ["לפני", "הצעד הראשון", "מי איתך", "הדרך", "אחרי", "הסיבוב שלך"],
+    "bridges": [
+        "אז איך נראית השעה הראשונה?",
+        "ומי יעמוד מולך עם הכריות?",
+        "ומשם, אם תרצי, ממשיכים לדרך.",
+        "ומה נשאר איתך אחרי?",
+        "עוד שאלה או שתיים, ואז הסיבוב שלך.",
+    ],
+}
+EN["story"] = {
+    "round_word": "Round",
+    "rounds": ["Before", "The first step", "In your corner", "The road", "After", "Your round"],
+    "bridges": [
+        "So what does the first hour look like?",
+        "And who'll be holding the pads?",
+        "From there, if you want, the road begins.",
+        "And what stays with you after?",
+        "A question or two, then it's your round.",
+    ],
+}
+
+# story order for the menu
+def _story_nav(nav):
+    order = ["#what", "#about", "#program", "#defend", "#faq"]
+    d = dict(nav)
+    return [(h, d[h]) for h in order if h in d] + [(h, x) for h, x in nav if h not in order]
+HE["nav"] = _story_nav(HE["nav"])
+EN["nav"] = _story_nav(EN["nav"])
