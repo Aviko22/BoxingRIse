@@ -2011,3 +2011,39 @@ main .h2.ps-ttl::after, main .h2.ps-ttl.rs-in::after { transition-delay: 1.3s, 1
 .yk-q p { margin-top: 8px; }
 .foot-local { margin-top: 10px; font-size: 15px; }
 .foot-local a { color: var(--ash); }
+
+/* ===== section transitions: preview options (?tr=1..6) ===== */
+.tr-fx { position: absolute; inset: 0; pointer-events: none; z-index: 6; display: none; }
+html[class*="tr-"] .tr-sec { position: relative; }
+/* 1. gold curtain: a dark curtain with a glowing gold edge lifts off the section */
+html.tr-1 .tr-fx { display: block; background: #0b0a08; transform-origin: 50% 0; transform: scaleY(1); }
+html.tr-1 .tr-fx::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: linear-gradient(90deg, transparent, #c9a24b 20%, #fff4d6 50%, #c9a24b 80%, transparent); box-shadow: 0 0 24px 6px rgba(232, 190, 110, .55); }
+html.tr-1 .tr-sec.tr-in .tr-fx { transform: scaleY(0); transition: transform 1.15s cubic-bezier(.77,0,.18,1); }
+/* 2. stacking cards: each section slides up over the previous one */
+html.tr-2 .tr-sec:not(.cream) { background: var(--black); }
+html.tr-2 .tr-sec { border-radius: 34px 34px 0 0; box-shadow: 0 -24px 60px rgba(0,0,0,.55); margin-top: -34px; z-index: 2; transform: translateY(90px) scale(.965); opacity: .4; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .9s ease; }
+html.tr-2 .tr-sec.tr-in { transform: none; opacity: 1; }
+html.tr-2 .tr-sec + .tr-sec { z-index: 3; }
+/* 3. gold seam: a glowing gold line draws across each section edge, light spills down */
+html.tr-3 .tr-fx { display: block; inset: 0 0 auto 0; height: 220px; }
+html.tr-3 .tr-fx::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, transparent, #c9a24b 15%, #fff4d6 50%, #c9a24b 85%, transparent); box-shadow: 0 0 18px 3px rgba(232, 190, 110, .6); transform: scaleX(0); }
+html.tr-3 .tr-fx::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 100% at 50% 0%, rgba(232, 190, 110, .22), transparent 70%); opacity: 0; }
+html.tr-3 .tr-sec.tr-in .tr-fx::before { transform: scaleX(1); transition: transform 1.2s cubic-bezier(.65,0,.25,1); }
+html.tr-3 .tr-sec.tr-in .tr-fx::after { opacity: 1; transition: opacity 1.4s ease .6s; }
+/* 4. deep zoom: the section's content zooms out of a soft blur */
+html.tr-4 .tr-sec > .wrap { transform: scale(.88); opacity: 0; filter: blur(8px); }
+html.tr-4 .tr-sec.tr-in > .wrap { transform: none; opacity: 1; filter: none; transition: transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .8s ease, filter 1s ease; }
+/* 5. diagonal cut: sections meet on a slanted edge that straightens as it enters */
+html.tr-5 .tr-sec { clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%); transition: clip-path 1.2s cubic-bezier(.2,.8,.2,1); }
+html[dir="ltr"].tr-5 .tr-sec { clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%); }
+html.tr-5 .tr-sec.tr-in { clip-path: polygon(0 3vw, 100% 0, 100% 100%, 0 100%); }
+html[dir="ltr"].tr-5 .tr-sec.tr-in { clip-path: polygon(0 0, 100% 3vw, 100% 100%, 0 100%); }
+html.tr-5 .tr-sec:not(.cream) { background: var(--black); }
+/* 6. spotlight: the section opens from a circle of light */
+html.tr-6 .tr-sec { clip-path: circle(12% at 50% 22%); transition: clip-path 1.4s cubic-bezier(.65,0,.25,1); }
+html.tr-6 .tr-sec.tr-in { clip-path: circle(150% at 50% 22%); }
+html.tr-6 .tr-sec:not(.cream) { background: var(--black); }
+@media (prefers-reduced-motion: reduce) { html[class*="tr-"] .tr-sec, html[class*="tr-"] .tr-sec > .wrap, html[class*="tr-"] .tr-fx { transition: none !important; transform: none !important; clip-path: none !important; opacity: 1 !important; filter: none !important; } html.tr-1 .tr-fx { display: none; } }
+.tr-switch { position: fixed; z-index: 9999; top: 76px; left: 50%; transform: translateX(-50%); display: flex; gap: 3px; padding: 5px; max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none; background: rgba(0,0,0,.85); border: 1px solid rgba(201,162,75,.5); border-radius: 999px; font: 600 13px/1 Heebo, sans-serif; }
+.tr-switch a { color: #e8dcc0; text-decoration: none; padding: 8px 9px; border-radius: 999px; white-space: nowrap; }
+.tr-switch a.on { background: #c9a24b; color: #000; }

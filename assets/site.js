@@ -684,3 +684,19 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
+
+/* section transitions preview (?tr=0..6) */
+(function () {
+  var m = location.search.match(/[?&]tr=(\d)/); if (!m) return;
+  var cur = m[1], root = document.documentElement;
+  var names = ['היום', '1 וילון', '2 קלפים', '3 קו זהב', '4 זום', '5 אלכסון', '6 זרקור'];
+  var nav = document.createElement('nav'); nav.className = 'tr-switch'; nav.setAttribute('aria-label', 'אפשרויות מעבר');
+  names.forEach(function (n, i) { var a = document.createElement('a'); a.href = location.pathname + '?tr=' + i; a.textContent = n; if (String(i) === cur) a.className = 'on'; nav.appendChild(a); });
+  document.body.appendChild(nav);
+  if (cur === '0') return;
+  root.classList.add('tr-' + cur);
+  var secs = [].slice.call(document.querySelectorAll('main > section:not(.hero)'));
+  secs.forEach(function (s) { s.classList.add('tr-sec'); var f = document.createElement('i'); f.className = 'tr-fx'; f.setAttribute('aria-hidden', 'true'); s.insertBefore(f, s.firstChild); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('tr-in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -18% 0px', threshold: 0 });
+  secs.forEach(function (s) { io.observe(s); });
+})();
