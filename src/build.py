@@ -486,6 +486,12 @@ def home(t):
   </section>
 
   {voice(t)}
+  <section class="sec rounds-sec" id="hour" aria-labelledby="rounds-h">
+    <div class="wrap">
+      <h2 class="h3 rounds-h" id="rounds-h">{e(t['rounds_h'])}</h2>
+      <ol class="rounds rd6" tabindex="0" aria-label="{e(t['rounds_h'])}">{rounds}</ol>
+    </div>
+  </section>
 
 
   {defend(t)}
@@ -504,12 +510,7 @@ def home(t):
     </div>
   </section>
 
-  <section class="sec rounds-sec" id="hour" aria-labelledby="rounds-h">
-    <div class="wrap">
-      <h2 class="h3 rounds-h" id="rounds-h">{e(t['rounds_h'])}</h2>
-      <ol class="rounds rd6" tabindex="0" aria-label="{e(t['rounds_h'])}">{rounds}</ol>
-    </div>
-  </section>
+
   {offer8(t)}
 
 
