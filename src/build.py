@@ -15,7 +15,7 @@ CFG = json.loads((ROOT / "src" / "config.json").read_text(encoding="utf-8"))
 NUM = CFG["whatsapp_number"]
 WA_DISPLAY = "0" + NUM[3:5] + "-" + NUM[5:8] + "-" + NUM[8:] if NUM.startswith("972") else NUM
 SITE = CFG["site_url"]
-VER = "251"  # bump to bust caches of css/js
+VER = "254"  # bump to bust caches of css/js
 
 e = html.escape
 
@@ -369,6 +369,26 @@ def voice(t):
             f'</div><ul class="vc-list">{rows}</ul></div></section>')
 
 
+
+def chat_story(t):
+    """The doubts and answers told as a WhatsApp chat with the coach (preview)."""
+    c = t["chat"]
+    rows = ""
+    for who, kind, val in c["msgs"]:
+        if kind == "img":
+            body = img(val, c["img_alt"], "ch-img", "(max-width: 760px) 70vw, 320px") + f'<span class="ch-cap">{e(c["img_cap"])}</span>'
+        elif kind == "cta":
+            body = btn(t, val, "btn btn-gold ch-btn")
+        else:
+            body = e(val)
+        ticks = '<i class="ch-ticks" aria-hidden="true">✓✓</i>' if who == "her" else ""
+        rows += f'<li class="ch-m ch-{who} ch-k-{kind}"><span class="sr-only">{e(c["her_sr"] if who == "her" else c["coach_sr"])}: </span><div class="ch-b">{body}{ticks}</div></li>'
+    return (f'<section class="sec chat" id="start" aria-labelledby="ch-h"><div class="wrap ch-wrap">'
+            f'<div class="ch-head">{tag(t, "voice")}<h2 class="h2" id="ch-h">{hgold(t, "voice_h")}</h2><p class="lead">{e(c["lead"])}</p></div>'
+            f'<div class="ch-phone"><div class="ch-top"><img class="ch-av" src="/brand/icon-512.png" alt="" width="40" height="40"><div><b>{e(c["name"])}</b><small>{e(c["status"])}</small></div></div>'
+            f'<ol class="ch-list">{rows}</ol></div></div></section>')
+
+
 def defend(t):
     items = "".join(f'<li class="df reveal"><span class="df-n" dir="ltr">0{i}</span><div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for i, (h, d) in enumerate(t["def"], 1))
     return (f'<section class="sec defend" id="defend" aria-labelledby="df-h"><div class="wrap df-wrap">'
@@ -475,6 +495,8 @@ def home(t):
     <div class="intro-in"><img class="intro-logo" src="/brand/logo.webp" alt="" width="1202" height="468"><p class="intro-cap">{e(t['intro_cap'])}</p><span class="ir-load"><i></i></span></div>
   </div>
 
+  {chat_story(t)}
+
   <section class="sec what" id="what" aria-labelledby="what-h">
     <div class="wrap what-grid">
       <div class="what-side">
@@ -506,7 +528,6 @@ def home(t):
     </div>
   </section>
 
-  {voice(t)}
   {offer8(t)}
 
 

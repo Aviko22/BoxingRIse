@@ -527,3 +527,49 @@ EN["about_story"] = [
     "But what keeps me there isn't the technique. Boxing gives me the best feeling in the world: a clear head, a strong body, and confidence that stays long after the gloves come off.",
     "That's the feeling I want to give you.",
 ]
+
+# chat story (preview): the doubts and answers as a WhatsApp chat. Answers reuse existing copy; the visitor's lines are drafted by Claude.
+HE["chat"] = {
+    "name": "אבי · BoxingRise", "status": "מאמן אגרוף אישי לנשים",
+    "her_sr": "את", "coach_sr": "אבי",
+    "lead": "כל השאלות שעוברות לך בראש, והתשובות.",
+    "img_alt": "המאמן מחזיק כריות למתאמנת בפארק", "img_cap": "ככה זה נראה בפארק",
+    "msgs": [
+        ("her", "text", "היי, אני חושבת על אימון אגרוף... אבל אף פעם לא התאגרפתי"),
+        ("coach", "text", "מושלם. האימון הראשון נועד להבין מאיפה את מתחילה. לא צריך ניסיון, וכל הציוד עליי."),
+        ("her", "text", "אני לא בכושר מספיק."),
+        ("coach", "text", "בשביל זה מתאמנים. הכושר מגיע מעצמו."),
+        ("her", "text", "יהיה לי מביך להתחיל מאפס."),
+        ("coach", "text", "רק את ואני, בלי קהל. אף אחד לא מסתכל."),
+        ("coach", "img", "galv-01"),
+        ("her", "text", "אין לי זמן לעצמי."),
+        ("coach", "text", "שעה אחת בשבוע, בפארק קרוב אלייך."),
+        ("her", "text", "וכמה זה עולה?"),
+        ("coach", "text", "אימון ניסיון 49 ₪ במקום 250 ₪. תשלום בביט, בפייבוקס או במזומן."),
+        ("her", "text", "אוקיי. אני רוצה לנסות."),
+        ("coach", "text", "מעולה. שלחי לי הודעה, נבחר יום ושעה ונתראה בפארק."),
+        ("coach", "cta", "לאימון ניסיון ב־49 ₪"),
+    ],
+}
+EN["chat"] = {
+    "name": "Avi · BoxingRise", "status": "Private boxing coach for women",
+    "her_sr": "You", "coach_sr": "Avi",
+    "lead": "Every question going through your head, and the answers.",
+    "img_alt": "The coach holding pads for a client in the park", "img_cap": "This is what it looks like in the park",
+    "msgs": [
+        ("her", "text", "Hi, I'm thinking about boxing... but I've never boxed"),
+        ("coach", "text", "Perfect. Your first session is about finding where you start. No experience needed, and I bring all the gear."),
+        ("her", "text", "I'm not fit enough."),
+        ("coach", "text", "That's what training is for. The fitness comes by itself."),
+        ("her", "text", "I'd feel awkward starting from zero."),
+        ("coach", "text", "Just you and me, no audience. Nobody is watching."),
+        ("coach", "img", "galv-01"),
+        ("her", "text", "I have no time for myself."),
+        ("coach", "text", "One hour a week, in a park near you."),
+        ("her", "text", "And how much is it?"),
+        ("coach", "text", "Trial session 49 ₪ instead of 250 ₪. Pay by Bit, PayBox or cash."),
+        ("her", "text", "OK. I want to try."),
+        ("coach", "text", "Great. Send me a message, we'll pick a day and time and meet in the park."),
+        ("coach", "cta", "Book a 49 ₪ trial"),
+    ],
+}

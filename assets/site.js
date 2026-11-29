@@ -684,3 +684,33 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
+
+/* chat story: bubbles appear one by one as she scrolls; the coach "types" first */
+(function () {
+  var sec = document.querySelector('.chat'); if (!sec) return;
+  var ms = [].slice.call(sec.querySelectorAll('.ch-m'));
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { ms.forEach(function (m) { m.classList.add('ch-on'); }); return; }
+  ms.forEach(function (m) { if (m.classList.contains('ch-coach')) { var d = document.createElement('span'); d.className = 'ch-dots'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>'; m.querySelector('.ch-b').appendChild(d); } });
+  var queue = [], busy = false, shown = 0;
+  function next() {
+    if (busy || !queue.length) return;
+    busy = true;
+    var m = queue.shift();
+    if (m.classList.contains('ch-coach') && !m.classList.contains('ch-k-cta')) {
+      m.classList.add('ch-typing', 'ch-on');
+      setTimeout(function () { m.classList.remove('ch-typing'); busy = false; next(); }, 550);
+    } else {
+      m.classList.add('ch-on');
+      setTimeout(function () { busy = false; next(); }, 220);
+    }
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var i = ms.indexOf(en.target);
+      while (shown <= i) { queue.push(ms[shown]); io.unobserve(ms[shown]); shown++; }
+      next();
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: .6 });
+  ms.forEach(function (m) { io.observe(m); });
+})();
