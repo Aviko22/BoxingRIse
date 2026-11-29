@@ -475,19 +475,7 @@ def home(t):
     <div class="intro-in"><img class="intro-logo" src="/brand/logo.webp" alt="" width="1202" height="468"><p class="intro-cap">{e(t['intro_cap'])}</p><span class="ir-load"><i></i></span></div>
   </div>
 
-  <section class="sec what" id="what" aria-labelledby="what-h">
-    <div class="wrap what-grid">
-      <div class="what-side">
-        <div class="h2-wrap">{tag(t, 'what')}<h2 class="h2" id="what-h">{hgold(t, 'what_h')}</h2></div>
-        <div class="what-desc">{('<p class="what-kick">' + '<br>'.join(e(nodot(x)) for x in t['what_kick']) + '</p>') if t['what_kick'] else ''}<p class="lead">{e(t['what_lead'])}</p></div>
-        <dl class="facts reveal">{facts}</dl>
-      </div>
-      <div class="what-main">
-      <h3 class="h3 rounds-h">{e(t['rounds_h'])}</h3>
-      <ol class="rounds rd6" tabindex="0" aria-label="{e(t['rounds_h'])}">{rounds}</ol>
-      </div>
-    </div>
-  </section>
+  {voice(t)}
 
 
   {defend(t)}
@@ -506,7 +494,19 @@ def home(t):
     </div>
   </section>
 
-  {voice(t)}
+  <section class="sec what" id="what" aria-labelledby="what-h">
+    <div class="wrap what-grid">
+      <div class="what-side">
+        <div class="h2-wrap">{tag(t, 'what')}<h2 class="h2" id="what-h">{hgold(t, 'what_h')}</h2></div>
+        <div class="what-desc">{('<p class="what-kick">' + '<br>'.join(e(nodot(x)) for x in t['what_kick']) + '</p>') if t['what_kick'] else ''}<p class="lead">{e(t['what_lead'])}</p></div>
+        <dl class="facts reveal">{facts}</dl>
+      </div>
+      <div class="what-main">
+      <h3 class="h3 rounds-h">{e(t['rounds_h'])}</h3>
+      <ol class="rounds rd6" tabindex="0" aria-label="{e(t['rounds_h'])}">{rounds}</ol>
+      </div>
+    </div>
+  </section>
   {offer8(t)}
 
 
