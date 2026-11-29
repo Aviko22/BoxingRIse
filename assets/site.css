@@ -2028,3 +2028,22 @@ main .h2.ps-ttl::after, main .h2.ps-ttl.rs-in::after { transition-delay: 1.3s, 1
 .what .facts { margin-top: 0; }
 .what .fact { padding: 12px 10px !important; }
 .what .fact .num { font-size: 36px; }
+
+/* BoxingRise 8 on white */
+.ps.cream .prog-title { color: #14120d; }
+.ps.cream .ps-line { background: linear-gradient(90deg, #7a5a1c, #b8913e 45%, #8a6420); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ps.cream .ps-meta, .ps.cream .ps-line + .ps-meta { color: #3b352a; }
+.ps.cream .ps-meta span[aria-hidden] { color: #a39a86; }
+.ps.cream .ps-rail { background: rgba(26, 22, 14, .12); }
+.ps.cream .ps-dot { background: #fff; color: #8a6420; box-shadow: inset 0 0 0 2px rgba(154, 116, 40, .55); }
+.ps.cream .ps-stop.on .ps-dot { color: #120e05; }
+.ps.cream .ps-stop small { color: #8a6420; }
+.ps.cream .ps-stop h3 { color: #14120d; }
+.ps.cream .ps-stop p { color: #5f5a4f; }
+.ps.cream .ps-win-img { filter: brightness(0) saturate(0); opacity: .08; }
+.ps.cream.done .ps-win-img { filter: brightness(0) drop-shadow(0 0 12px rgba(201, 162, 75, .55)); opacity: .9; }
+.ps.cream .ps-win-glow { background: radial-gradient(closest-side, rgba(230, 201, 125, .45), rgba(201, 162, 75, .14) 55%, transparent 75%); }
+.ps.cream .po-weeks summary, .ps.cream .po-weeks { color: #14120d; border-color: rgba(26, 22, 14, .16); }
+.ps.cream .po-weeks li b { color: #14120d; }
+.ps.cream .po-weeks li span { color: #5f5a4f; }
+.ps.cream .ps-stop > div { background: #fff; }
