@@ -684,3 +684,37 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
+
+/* "real boxing" display options preview (?wv=0..4) */
+(function () {
+  var m = location.search.match(/[?&]wv=(\d)/); if (!m) return;
+  var cur = m[1], sec = document.getElementById('what'); if (!sec) return;
+  var names = ['היום', '1 קולנוע', '2 לוח תוצאות', '3 כותרת ענק', '4 זירה'];
+  var nav = document.createElement('nav'); nav.className = 'wv-switch'; nav.setAttribute('aria-label', 'אפשרויות תצוגה');
+  names.forEach(function (n, i) { var a = document.createElement('a'); a.href = location.pathname + '?wv=' + i + '#what'; a.textContent = n; if (String(i) === cur) a.className = 'on'; nav.appendChild(a); });
+  document.body.appendChild(nav);
+  if (cur === '0') return;
+  document.documentElement.classList.add('wv-' + cur);
+  if (cur === '1') {
+    var v = document.createElement('div'); v.className = 'wv-vid'; v.setAttribute('aria-hidden', 'true');
+    v.innerHTML = '<video muted loop playsinline autoplay preload="auto" poster="/media/clip-pads.webp"><source src="/media/clip-pads.mp4" type="video/mp4"></video>';
+    sec.insertBefore(v, sec.firstChild);
+    var vv = v.querySelector('video'); vv.muted = true; var pp = vv.play(); if (pp && pp.catch) pp.catch(function () {});
+  }
+  if (cur === '4') {
+    var r = document.createElement('div'); r.className = 'wv-ropes'; r.setAttribute('aria-hidden', 'true');
+    r.innerHTML = '<i></i><i></i><i></i><b></b><b></b>'; sec.insertBefore(r, sec.firstChild);
+  }
+  if (cur === '3') {
+    var lead = sec.querySelector('.lead');
+    if (lead) {
+      var gold = /אגרוף|כריות|boxing|pads|бокс/i;
+      lead.innerHTML = lead.textContent.split(/(\s+)/).map(function (w) { return /\s/.test(w) ? w : '<span class="wv-w' + (gold.test(w) ? ' g' : '') + '">' + w + '</span>'; }).join('');
+      var ws = [].slice.call(lead.querySelectorAll('.wv-w')), tick = false;
+      var upd = function () { tick = false; var r = lead.getBoundingClientRect(), vh = window.innerHeight; var p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35))); var n = Math.round(p * ws.length); ws.forEach(function (w, k) { w.classList.toggle('on', k < n); }); };
+      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    }
+  }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sec.classList.add('wv-in'); io.disconnect(); } }, { threshold: .25 });
+  io.observe(sec);
+})();
