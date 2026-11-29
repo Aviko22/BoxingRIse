@@ -15,7 +15,7 @@ CFG = json.loads((ROOT / "src" / "config.json").read_text(encoding="utf-8"))
 NUM = CFG["whatsapp_number"]
 WA_DISPLAY = "0" + NUM[3:5] + "-" + NUM[5:8] + "-" + NUM[8:] if NUM.startswith("972") else NUM
 SITE = CFG["site_url"]
-VER = "251"  # bump to bust caches of css/js
+VER = "256"  # bump to bust caches of css/js
 
 e = html.escape
 
@@ -476,18 +476,16 @@ def home(t):
   </div>
 
   <section class="sec what" id="what" aria-labelledby="what-h">
-    <div class="wrap what-grid">
+    <div class="wrap what-grid what-solo">
       <div class="what-side">
         <div class="h2-wrap">{tag(t, 'what')}<h2 class="h2" id="what-h">{hgold(t, 'what_h')}</h2></div>
         <div class="what-desc">{('<p class="what-kick">' + '<br>'.join(e(nodot(x)) for x in t['what_kick']) + '</p>') if t['what_kick'] else ''}<p class="lead">{e(t['what_lead'])}</p></div>
         <dl class="facts reveal">{facts}</dl>
       </div>
-      <div class="what-main">
-      <h3 class="h3 rounds-h">{e(t['rounds_h'])}</h3>
-      <ol class="rounds rd6" tabindex="0" aria-label="{e(t['rounds_h'])}">{rounds}</ol>
-      </div>
     </div>
   </section>
+
+  {voice(t)}
 
 
   {defend(t)}
@@ -506,7 +504,12 @@ def home(t):
     </div>
   </section>
 
-  {voice(t)}
+  <section class="sec rounds-sec" id="hour" aria-labelledby="rounds-h">
+    <div class="wrap">
+      <h2 class="h3 rounds-h" id="rounds-h">{e(t['rounds_h'])}</h2>
+      <ol class="rounds rd6" tabindex="0" aria-label="{e(t['rounds_h'])}">{rounds}</ol>
+    </div>
+  </section>
   {offer8(t)}
 
 
