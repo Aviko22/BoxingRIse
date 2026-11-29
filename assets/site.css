@@ -1988,3 +1988,7 @@ main .h2.ps-ttl::after, main .h2.ps-ttl.rs-in::after { transition-delay: 1.3s, 1
 /* gallery: no page zoom or sideways slide from the viewer or the strip (older Safari ignores overflow: clip) */
 .gal { overflow-x: hidden; overflow-x: clip; }
 .gal-view { touch-action: none; overscroll-behavior: contain; }
+
+/* coach section: the glow behind the closing line must not widen the page (phones could slide sideways) */
+.as-close::before { inset: -30% 0; }
+.about { overflow-x: clip; }
