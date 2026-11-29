@@ -684,3 +684,19 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
+
+/* "real boxing" without a heading: preview options (?nt=0..4) */
+(function () {
+  var m = location.search.match(/[?&]nt=(\d)/); if (!m) return;
+  var cur = m[1], sec = document.getElementById('what'); if (!sec) return;
+  var names = ['היום', '1 רגוע', '2 משפט גדול', '3 מספרים', '4 פס'];
+  var nav = document.createElement('nav'); nav.className = 'nt-switch'; nav.setAttribute('aria-label', 'אפשרויות תצוגה');
+  names.forEach(function (n, i) { var a = document.createElement('a'); a.href = location.pathname + '?nt=' + i; a.textContent = n; if (String(i) === cur) a.className = 'on'; nav.appendChild(a); });
+  document.body.appendChild(nav);
+  if (cur === '0') return;
+  document.documentElement.classList.add('nt-' + cur);
+  if (cur === '2') {
+    var lead = sec.querySelector('.lead'), g = /^(אגרוף|כריות|כושר|boxing|pads|fitness|бокс\S*|лап\S*)/i;
+    if (lead) lead.innerHTML = lead.textContent.split(/(\s+)/).map(function (w) { return g.test(w) ? '<span class="nt-g">' + w + '</span>' : w; }).join('');
+  }
+})();
