@@ -11,6 +11,7 @@ Everything on the page serves that goal. There is no online payment or booking s
 - Women only, 18+, mostly beginners. Hebrew copy addresses her in the feminine form (את, בואי, קובעת).
 - Warm, short, confident. No macho tone, no kicks or crowds, no exaggerated promises. Self-defence copy stays realistic ("not a combat course, but a real foundation").
 - **Never invent** testimonials, names, photos, prices, qualifications, locations or results. Ask Avi.
+- Consent: Avi confirmed (Nov 2026) he has consent from the testimonial writers and the women in the gallery photos. All six gallery photos are real session photos (Yarkon Park and a rooftop), lightly colour-graded.
 - Confirmed facts: 30 years in martial arts and combat sports (10 Muay Thai, 5 classic boxing, black belt in Japanese jiu-jitsu). Locations: Yarkon Park, or a park near her home in the centre. 60-minute sessions. Payment by Bit, PayBox or cash. Three real testimonials, shown in this order: Victoria, Oksana, Maria (names confirmed by Avi; the photo files are still named review-victoria/maria/neta by position).
 
 ## Look
@@ -45,5 +46,4 @@ Serve the repo root locally (for example `python3 -m http.server 8770`) and look
 ## Open items
 - In GA4, mark whatsapp_click / trial_booking_click as key events once they first arrive.
 - Lawyer or insurer review of the health declaration and legal pages.
-- Written consent from the three women in the testimonials.
 - New park photo and video shoot.
