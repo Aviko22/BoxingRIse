@@ -527,3 +527,5 @@ EN["about_story"] = [
     "But what keeps me there isn't the technique. Boxing gives me the best feeling in the world: a clear head, a strong body, and confidence that stays long after the gloves come off.",
     "That's the feeling I want to give you.",
 ]
+HE["gal_h"] = "זה יכול להיות את."
+EN["gal_h"] = "This could be you."
