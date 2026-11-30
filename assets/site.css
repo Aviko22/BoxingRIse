@@ -2047,3 +2047,10 @@ main .h2.ps-ttl::after, main .h2.ps-ttl.rs-in::after { transition-delay: 1.3s, 1
 .ps.cream .po-weeks li b { color: #14120d; }
 .ps.cream .po-weeks li span { color: #5f5a4f; }
 .ps.cream .ps-stop > div { background: #fff; }
+
+/* reviews: a card grows a little under the mouse */
+@media (hover: hover) and (pointer: fine) {
+  .rv { transition: scale .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+  .rv:hover { scale: 1.04; z-index: 2; box-shadow: 0 22px 50px rgba(0,0,0,.18), inset 0 0 0 1px rgba(154, 116, 40, .45); }
+}
+@media (prefers-reduced-motion: reduce) { .rv, .rv:hover { scale: none; transition: none; } }
