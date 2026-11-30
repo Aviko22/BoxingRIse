@@ -2054,3 +2054,10 @@ main .h2.ps-ttl::after, main .h2.ps-ttl.rs-in::after { transition-delay: 1.3s, 1
   .rv:hover { scale: 1.04; z-index: 2; box-shadow: 0 22px 50px rgba(0,0,0,.18), inset 0 0 0 1px rgba(154, 116, 40, .45); }
 }
 @media (prefers-reduced-motion: reduce) { .rv, .rv:hover { scale: none; transition: none; } }
+
+/* coach and FAQ on white */
+.about.cream .about-story .as-close { color: #8a6420; background: linear-gradient(90deg, #7a5a1c, #b8913e 45%, #8a6420); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
+.about.cream .as-close::before { background: radial-gradient(closest-side, rgba(201, 162, 75, .14), transparent 75%) !important; }
+.faq.cream .faq-more > summary { color: #8a6420; }
+.faq.cream .faq-more[open] > summary { color: #6b6455; }
+.about.cream .about-text p.tag { color: #f1e9da; }

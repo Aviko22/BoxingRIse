@@ -15,7 +15,7 @@ CFG = json.loads((ROOT / "src" / "config.json").read_text(encoding="utf-8"))
 NUM = CFG["whatsapp_number"]
 WA_DISPLAY = "0" + NUM[3:5] + "-" + NUM[5:8] + "-" + NUM[8:] if NUM.startswith("972") else NUM
 SITE = CFG["site_url"]
-VER = "261"  # bump to bust caches of css/js
+VER = "263"  # bump to bust caches of css/js
 
 e = html.escape
 
@@ -498,7 +498,7 @@ def home(t):
   {reviews}
   {gallery(t)}
 
-  <section class="sec about alt ab3" id="about" aria-labelledby="about-h">
+  <section class="sec about alt ab3 cream" id="about" aria-labelledby="about-h">
     {GRASS}
     <div class="wrap about-grid">
       <figure class="about-photo">{img('avi-coach', t['about_alt'], 'about-img', '(max-width: 760px) 100vw, 40vw')}</figure>
@@ -514,7 +514,7 @@ def home(t):
   {offer8(t)}
 
 
-  <section class="sec faq alt" id="faq" aria-labelledby="faq-h">
+  <section class="sec faq alt cream" id="faq" aria-labelledby="faq-h">
     {GRASS}
     <div class="wrap faq-wrap">
       {tag(t, 'faq')}<h2 class="h2" id="faq-h">{hgold(t, 'faq_h')}</h2>
