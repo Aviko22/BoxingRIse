@@ -392,7 +392,7 @@ def offer8(t):
         f'<div><small>{e(v["weeks_word"])} <span dir="ltr">{e(w)}</span></small><h3>{e(n)}</h3><p>{e(d)}</p></div></li>'
         for i, (w, n, d) in enumerate(v["stops"], 1))
     weeks = "".join(f'<li><b>{e(t["week_word"])} <span dir="ltr">{i}</span> · {e(h)}</b> <span>{e(d)}</span></li>' for i, (h, d, m) in enumerate(t["weeks"], 1))
-    return (f'<section class="sec ps cream" id="program" aria-labelledby="prog-h"><div class="wrap">'
+    return (f'<section class="sec ps" id="program" aria-labelledby="prog-h"><div class="wrap">'
             f'<div class="ps-head">{tag(t, "program")}<h2 class="h2 prog-title" id="prog-h" dir="ltr">{e(t["prog_h"])}</h2>'
             f'<p class="ps-line">{e(nodot(v["line"]))}</p><p class="ps-meta">{meta}</p></div>'
             f'<ol class="ps-route"><i class="ps-rail" aria-hidden="true"><i></i><u class="ps-spark"></u></i>{stops}<li class="ps-win" aria-hidden="true"><span class="ps-win-glow"></span><img class="ps-win-img" src="/media/win-boxer.png?v={VER}" alt="" width="360" height="340" loading="lazy"></li></ol>'
