@@ -529,3 +529,14 @@ EN["about_story"] = [
 ]
 HE["gal_h"] = "זה יכול להיות את."
 EN["gal_h"] = "This could be you."
+
+# gallery in the menu, right after reviews
+def _add_gallery(nav, label):
+    out = []
+    for h, x in nav:
+        out.append((h, x))
+        if h == "#reviews":
+            out.append(("#gallery", label))
+    return out
+HE["nav"] = _add_gallery(HE["nav"], "גלריה")
+EN["nav"] = _add_gallery(EN["nav"], "Gallery")

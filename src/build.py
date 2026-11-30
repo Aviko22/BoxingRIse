@@ -137,7 +137,7 @@ def footer(t):
     lang = t["lang"]
     lab, href, name = t["lang_switch"]
     links = "".join(f'<li><a href="{legal_url(lang, s)}">{e(x)}</a></li>' for s, x in t["legal_nav"])
-    root = "/" if lang == "he" else "/en/"
+    root = {"he": "/", "ru": "/ru/"}.get(lang, "/en/")
     nav = "".join(f'<li><a href="{root}{h}">{e(x)}</a></li>' for h, x in t["nav"])
     return f"""<footer class="site-foot">
   <div class="wrap foot-top">

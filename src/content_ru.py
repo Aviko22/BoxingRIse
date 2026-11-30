@@ -153,3 +153,5 @@ RU["about_story"] = [
     "Именно это чувство я хочу передать тебе.",
 ]
 RU["gal_h"] = "Это можешь быть ты."
+
+RU["nav"] = [x for p in RU["nav"] for x in ([p, ("#gallery", "Галерея")] if p[0] == "#reviews" else [p])]
