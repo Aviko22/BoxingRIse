@@ -2054,3 +2054,27 @@ main .h2.ps-ttl::after, main .h2.ps-ttl.rs-in::after { transition-delay: 1.3s, 1
   .rv:hover { scale: 1.04; z-index: 2; box-shadow: 0 22px 50px rgba(0,0,0,.18), inset 0 0 0 1px rgba(154, 116, 40, .45); }
 }
 @media (prefers-reduced-motion: reduce) { .rv, .rv:hover { scale: none; transition: none; } }
+
+/* ===== BoxingRise 8 on white: gold rail options (?pr=1..3) ===== */
+.pr-switch { position: fixed; z-index: 9999; top: 76px; left: 50%; transform: translateX(-50%); display: flex; gap: 3px; padding: 5px; max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none; background: rgba(0,0,0,.85); border: 1px solid rgba(201,162,75,.5); border-radius: 999px; font: 600 13px/1 Heebo, sans-serif; }
+.pr-switch a { color: #e8dcc0; text-decoration: none; padding: 8px 9px; border-radius: 999px; white-space: nowrap; }
+.pr-switch a.on { background: #c9a24b; color: #000; }
+/* shared: a thicker rail */
+html[class*="pr-"] .ps.cream .ps-rail { width: 4px; margin-inline-start: -1px; border-radius: 4px; }
+@media (min-width: 900px) { html[class*="pr-"] .ps.cream .ps-rail { width: auto; height: 4px; margin: -1px 0 0; } }
+html[class*="pr-"] .ps.cream .ps-rail i { border-radius: 4px; }
+/* 1. deep gold with a warm shadow, a bright spark ringed in dark gold */
+html.pr-1 .ps.cream .ps-rail { background: transparent; }
+html.pr-1 .ps.cream .ps-rail i { background: linear-gradient(180deg, #7a5a1c, #c9a24b 50%, #7a5a1c); box-shadow: 0 2px 10px rgba(122, 90, 28, .45); }
+@media (min-width: 900px) { html.pr-1 .ps.cream .ps-rail i { background: linear-gradient(90deg, #7a5a1c, #c9a24b 50%, #7a5a1c); } }
+html.pr-1 .ps.cream .ps-spark { background: #f1d58e; box-shadow: 0 0 0 3px #8a6420, 0 0 18px 6px rgba(201, 162, 75, .55); }
+/* 2. a clear beige track that the deep gold fills, like a loading bar */
+html.pr-2 .ps.cream .ps-rail { background: #ece4d2; box-shadow: inset 0 0 0 1px rgba(154, 116, 40, .18); }
+html.pr-2 .ps.cream .ps-rail i { background: linear-gradient(180deg, #8a6420, #c9a24b 50%, #8a6420); box-shadow: 0 2px 8px rgba(122, 90, 28, .35); }
+@media (min-width: 900px) { html.pr-2 .ps.cream .ps-rail i { background: linear-gradient(90deg, #8a6420, #c9a24b 50%, #8a6420); } }
+html.pr-2 .ps.cream .ps-spark { background: #fff6dc; box-shadow: 0 0 0 3px #a37b2c, 0 0 16px 5px rgba(201, 162, 75, .5); }
+/* 3. a dark charcoal track that fills with bright gold */
+html.pr-3 .ps.cream .ps-rail { background: #1c1a16; }
+html.pr-3 .ps.cream .ps-rail i { background: var(--metal); box-shadow: 0 0 12px rgba(230, 201, 125, .7); }
+html.pr-3 .ps.cream .ps-dot { background: #14120e; color: #e6c97d; box-shadow: inset 0 0 0 2px rgba(230, 201, 125, .45); }
+html.pr-3 .ps.cream .ps-stop.on .ps-dot { background: var(--metal); color: #120e05; }

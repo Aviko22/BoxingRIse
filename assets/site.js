@@ -684,3 +684,14 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
+
+/* BoxingRise 8 gold rail options (?pr=0..3) */
+(function () {
+  var m = location.search.match(/[?&]pr=(\d)/); if (!m) return;
+  var cur = m[1];
+  var names = ['היום', '1 זהב עמוק', '2 פס טעינה', '3 מסלול כהה'];
+  var nav = document.createElement('nav'); nav.className = 'pr-switch'; nav.setAttribute('aria-label', 'אפשרויות תצוגה');
+  names.forEach(function (n, i) { var a = document.createElement('a'); a.href = location.pathname + '?pr=' + i + '#program'; a.textContent = n; if (String(i) === cur) a.className = 'on'; nav.appendChild(a); });
+  document.body.appendChild(nav);
+  if (cur !== '0') document.documentElement.classList.add('pr-' + cur);
+})();
