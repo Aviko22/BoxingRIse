@@ -2069,3 +2069,8 @@ main .h2.ps-ttl::after, main .h2.ps-ttl.rs-in::after { transition-delay: 1.3s, 1
   .ps .ps-meta > span:not([aria-hidden]) + span + span { border-inline-start: 1px solid rgba(212, 173, 87, .3); }
 }
 #rounds-h { scroll-margin-top: 24px; }
+
+/* footer legal links: one quiet line */
+.foot-legal { gap: 0 18px; justify-content: center; }
+.foot-legal li { display: inline-flex; align-items: center; }
+.foot-legal a, .foot-legal .linklike { font-size: 13px !important; color: #8c857a; min-height: 36px; }

@@ -549,3 +549,9 @@ HE["nav"] = _page_order(HE["nav"])
 EN["nav"] = _page_order(EN["nav"])
 HE["nav"] = [("#rounds-h" if h == "#what" else h, x) for h, x in HE["nav"]]
 EN["nav"] = [("#rounds-h" if h == "#what" else h, x) for h, x in EN["nav"]]
+
+# footer: health declaration is sent before the first session, not linked from every page
+HE["legal_nav"] = [(s, {"cancellation": "ביטולים", "accessibility": "נגישות"}.get(s, x)) for s, x in HE["legal_nav"] if s != "health"]
+EN["legal_nav"] = [(s, {"cancellation": "Cancellations", "accessibility": "Accessibility"}.get(s, x)) for s, x in EN["legal_nav"] if s != "health"]
+HE["cookie_settings_short"] = "עוגיות"
+EN["cookie_settings_short"] = "Cookies"
