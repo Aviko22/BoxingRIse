@@ -684,3 +684,22 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
+
+/* "ready to rise" animation options preview (?fx=0..4) */
+(function () {
+  var m = location.search.match(/[?&]fx=(\d)/); if (!m) return;
+  var cur = m[1], sec = document.querySelector('.rr'); if (!sec) return;
+  var names = ['היום', '1 אגרופים', '2 ספירה', '3 אור זהב', '4 נוקאאוט'];
+  var nav = document.createElement('nav'); nav.className = 'fx-switch'; nav.setAttribute('aria-label', 'אפשרויות אנימציה');
+  names.forEach(function (n, i) { var a = document.createElement('a'); a.href = location.pathname + '?fx=' + i + '#final'; a.textContent = n; if (String(i) === cur) a.className = 'on'; nav.appendChild(a); });
+  document.body.appendChild(nav);
+  var rp = document.createElement('button'); rp.type = 'button'; rp.className = 'fx-replay'; rp.textContent = '↻ שוב';
+  rp.addEventListener('click', function () { sec.classList.remove('tag-in'); void sec.offsetWidth; setTimeout(function () { sec.classList.add('tag-in'); }, 60); });
+  sec.appendChild(rp);
+  if (cur === '0') return;
+  document.documentElement.classList.add('fx-' + cur);
+  [].forEach.call(sec.querySelectorAll('.rr-l'), function (l, i) { l.style.setProperty('--i', i); l.style.setProperty('--s', i % 2 ? -1 : 1); });
+  if (cur === '2') { var c = document.createElement('div'); c.className = 'fx-count'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<span>3</span><span>2</span><span>1</span>'; sec.appendChild(c); }
+  if (cur === '3') { var s = document.createElement('div'); s.className = 'fx-sparks'; s.setAttribute('aria-hidden', 'true'); var h = ''; for (var k = 0; k < 26; k++) { h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;--d:' + (3 + Math.random() * 4).toFixed(2) + 's;--w:' + (Math.random() * 4).toFixed(2) + 's;--x:' + (Math.random() * 60 - 30).toFixed(0) + 'px"></i>'; } s.innerHTML = h; sec.insertBefore(s, sec.firstChild); }
+  if (cur === '4') { var f = document.createElement('div'); f.className = 'fx-flash'; f.setAttribute('aria-hidden', 'true'); sec.appendChild(f); var r = document.createElement('div'); r.className = 'fx-rings'; r.setAttribute('aria-hidden', 'true'); r.innerHTML = '<i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>'; sec.insertBefore(r, sec.firstChild); }
+})();
