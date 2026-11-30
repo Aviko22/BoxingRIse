@@ -540,3 +540,10 @@ def _add_gallery(nav, label):
     return out
 HE["nav"] = _add_gallery(HE["nav"], "גלריה")
 EN["nav"] = _add_gallery(EN["nav"], "Gallery")
+
+# menu follows the order of the sections on the page
+def _page_order(nav):
+    ids = ["#what", "#start", "#hour", "#defend", "#reviews", "#gallery", "#about", "#program", "#faq", "#final"]
+    return sorted(nav, key=lambda p: ids.index(p[0]) if p[0] in ids else 99)
+HE["nav"] = _page_order(HE["nav"])
+EN["nav"] = _page_order(EN["nav"])
