@@ -158,3 +158,4 @@ RU["nav"] = [x for p in RU["nav"] for x in ([p, ("#gallery", "Галерея")] 
 
 _ids = ["#what", "#start", "#hour", "#defend", "#reviews", "#gallery", "#about", "#program", "#faq", "#final"]
 RU["nav"] = sorted(RU["nav"], key=lambda p: _ids.index(p[0]) if p[0] in _ids else 99)
+RU["nav"] = [("#rounds-h" if h == "#what" else h, x) for h, x in RU["nav"]]

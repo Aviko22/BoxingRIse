@@ -547,3 +547,5 @@ def _page_order(nav):
     return sorted(nav, key=lambda p: ids.index(p[0]) if p[0] in ids else 99)
 HE["nav"] = _page_order(HE["nav"])
 EN["nav"] = _page_order(EN["nav"])
+HE["nav"] = [("#rounds-h" if h == "#what" else h, x) for h, x in HE["nav"]]
+EN["nav"] = [("#rounds-h" if h == "#what" else h, x) for h, x in EN["nav"]]
