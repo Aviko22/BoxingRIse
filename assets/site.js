@@ -4,7 +4,7 @@
   var root = document.documentElement;
   root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lang = root.lang === 'en' ? 'en' : 'he';
+  var lang = (root.lang === 'en' || root.lang === 'ru') ? root.lang : 'he';
 
   /* ---------- WhatsApp links from the single config ---------- */
   var cfg = window.BR_CONFIG;
