@@ -10,12 +10,16 @@ sys.path.insert(0, str(ROOT / "src"))
 from content import HE, EN          # noqa: E402
 from content_ru import RU            # noqa: E402  (draft)
 from legal import PAGES, HEALTH_FORM, UPDATED  # noqa: E402
+from legal_ru import PAGES_RU, UPDATED_RU  # noqa: E402  (draft translation)
+for _slug, _page in PAGES_RU.items():
+    PAGES[_slug]["ru"] = _page
+UPDATED = {**UPDATED, "ru": UPDATED_RU}
 
 CFG = json.loads((ROOT / "src" / "config.json").read_text(encoding="utf-8"))
 NUM = CFG["whatsapp_number"]
 WA_DISPLAY = "0" + NUM[3:5] + "-" + NUM[5:8] + "-" + NUM[8:] if NUM.startswith("972") else NUM
 SITE = CFG["site_url"]
-VER = "267"  # bump to bust caches of css/js
+VER = "268"  # bump to bust caches of css/js
 
 e = html.escape
 
@@ -31,6 +35,8 @@ def base(lang):
 
 
 def legal_url(lang, slug):
+    if lang == "ru" and lang in PAGES.get(slug, {}):
+        return f"/ru/{slug}"
     return f"/{slug}" if lang == "he" else f"/en/{slug}"
 
 
@@ -139,6 +145,7 @@ def footer(t):
     links = "".join(f'<li><a href="{legal_url(lang, s)}">{e(x)}</a></li>' for s, x in t["legal_nav"])
     root = {"he": "/", "ru": "/ru/"}.get(lang, "/en/")
     nav = "".join(f'<li><a href="{root}{h}">{e(x)}</a></li>' for h, x in t["nav"])
+    other_langs = "".join(f'<li><a href="{u}" hreflang="{c}" lang="{c}">{e(n)}</a></li>' for c, l, u, n in LANGS if c != lang)
     return f"""<footer class="site-foot">
   <div class="wrap foot-top">
     <div class="foot-brand">
@@ -150,7 +157,7 @@ def footer(t):
       </div>
       <p class="foot-tag">{e(t['footer_tag'])}</p>{'<p class="foot-local"><a href="/yarkon">אימון אגרוף בפארק הירקון</a></p>' if lang == 'he' else ''}
     </div>
-    <nav class="foot-col" aria-label="{e(t['foot_nav_h'])}"><ul class="foot-nav">{nav}<li><a href="{href}" hreflang="{'en' if lang=='he' else 'he'}" lang="{'en' if lang=='he' else 'he'}">{e(name)}</a></li></ul></nav>
+    <nav class="foot-col" aria-label="{e(t['foot_nav_h'])}"><ul class="foot-nav">{nav}{other_langs}</ul></nav>
   </div>
   <div class="wrap foot-base">
     <nav aria-label="{e(t['foot_legal_h'])}"><ul class="foot-legal">{links}<li><button type="button" class="linklike js-cookie-settings">{e(t.get('cookie_settings_short', t['cookie_settings']))}</button></li></ul></nav>
@@ -712,6 +719,8 @@ def main():
     for slug in PAGES:
         write(f"{slug}.html", legal_page(HE, slug))
         write(f"en/{slug}.html", legal_page(EN, slug))
+        if "ru" in PAGES[slug]:
+            write(f"ru/{slug}.html", legal_page(RU, slug))
     write("yarkon.html", yarkon_page())
     write("404.html", not_found())
     write("config.js", "/* Single source: src/config.json. Edit there and run python3 src/build.py */\n"
