@@ -425,7 +425,7 @@
   hs.forEach(function (h) { io.observe(h); });
 })();
 
-/* intro: logo and line hold for ~2.5s, then the video starts and the logo flies into the header */
+/* intro: logo and line hold for ~1.2s, then the video starts and the logo flies into the header */
 (function () {
   var root = document.documentElement, intro = document.querySelector('.intro');
   if (!intro || !root.classList.contains('intro-on')) { if (intro) intro.remove(); return; }
@@ -462,7 +462,7 @@
     setTimeout(function () { root.classList.remove('intro-on'); }, 1050);
     setTimeout(finish, 1200);
   }
-  timer = setTimeout(leave, 2800);
+  timer = setTimeout(leave, 1200);
   /* preview: ?intro=1..4 shows a switcher to compare the entrances */
   try { var q = new URLSearchParams(location.search).get('intro'); if (q) { var sw = document.createElement('nav'); sw.className = 'ir-sw'; sw.setAttribute('aria-label', 'preview'); for (var k = 1; k <= 4; k++) { var l = document.createElement('a'); l.href = '?intro=' + k; l.textContent = k; if (String(k) === q) l.className = 'on'; sw.appendChild(l); } document.body.appendChild(sw); } } catch (e) {}
   intro.addEventListener('click', leave);
